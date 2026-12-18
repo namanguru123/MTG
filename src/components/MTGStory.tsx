@@ -96,7 +96,7 @@ export default function MTGStory() {
     window.addEventListener('resize', updateTarget, { passive: true });
     updateTarget();
 
-    let rafId;
+    let rafId: number;
     const tick = () => {
       rafId = requestAnimationFrame(tick);
       const delta = targetRef.current - progressRef.current;
@@ -120,15 +120,15 @@ export default function MTGStory() {
 
   // Global cursor tracking & keyboard shortcuts
   useEffect(() => {
-    const onMove = (e) => {
+    const onMove = (e: PointerEvent) => {
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = -(e.clientY / window.innerHeight) * 2 + 1;
       pointerRef.current = { x: nx, y: ny };
       setCursorPos({ x: e.clientX, y: e.clientY });
-      const el = e.target?.closest?.('[data-cursor]');
-      setCursorText(el ? el.getAttribute('data-cursor') : '');
+      const el = e.target instanceof Element ? e.target.closest('[data-cursor]') : null;
+      setCursorText(el?.getAttribute('data-cursor') ?? '');
     };
-    const onKey = (e) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
         setBriefOpen(false);
